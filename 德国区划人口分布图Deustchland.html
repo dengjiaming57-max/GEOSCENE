@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no" />
+    <title>德国人口分布专题地图 - ArcGIS Maps SDK 5.0 示例</title>
+
+    <!-- ArcGIS Maps SDK for JavaScript 样式 -->
+    <link rel="stylesheet" href="https://js.arcgis.com/4.31/esri/themes/light/main.css" />
+    
+    <style>
+        html, body {
+            padding: 0;
+            margin: 0;
+            height: 100%;
+            width: 100%;
+            font-family: "Microsoft YaHei", sans-serif;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* 1. 页眉区域 */
+        header {
+            height: 70px;
+            background: linear-gradient(90deg, #004a7c 0%, #005e95 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            z-index: 10;
+        }
+
+        header .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        header .version-tag {
+            background: rgba(255,255,255,0.2);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        /* 主容器 */
+        #main-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            background-color: #f0f2f5;
+        }
+
+        /* 2. 地图区域 */
+        #viewDiv {
+            flex: 1;
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+
+        /* 3. 底图库区域 (右侧边栏) */
+        #sidebar {
+            width: 320px;
+            background-color: white;
+            border-left: 1px solid #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: -2px 0 8px rgba(0,0,0,0.05);
+        }
+
+        .sidebar-title {
+            font-weight: bold;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #005e95;
+            color: #333;
+        }
+
+        #basemapGalleryDiv {
+            width: 100%;
+        }
+
+        /* 悬浮面板样式 (用于放置 LayerList 和 Legend) */
+        .panel-container {
+            position: absolute;
+            top: 80px;
+            right: 320px;
+            width: 280px;
+            max-height: 80%;
+            background: white;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            z-index: 5;
+        }
+
+        .panel-header {
+            padding: 10px;
+            background: #f4f4f4;
+            border-bottom: 1px solid #ddd;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        #layerListDiv, #legendDiv {
+            padding: 5px;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            #sidebar {
+                width: 200px;
+            }
+            .panel-container {
+                right: 220px;
+                width: 200px;
+            }
+        }
+    </style>
+
+    <!-- ArcGIS Maps SDK for JavaScript 脚本 -->
+    <script src="https://js.arcgis.com/4.31/"></script>
+
+    <script>
+        require([
+            "esri/Map",
+            "esri/views/MapView",
+            "esri/layers/FeatureLayer",
+            "esri/widgets/ScaleBar",
+            "esri/widgets/Legend",
+            "esri/widgets/Search",
+            "esri/widgets/LayerList",
+            "esri/widgets/BasemapGallery",
+            "esri/widgets/Expand"
+        ], (Map, MapView, FeatureLayer, ScaleBar, Legend, Search, LayerList, BasemapGallery, Expand) => {
+
+            // 1. 创建地图对象，设置初始底图
+            const map = new Map({
+                basemap: "gray-vector" // 使用灰色矢量底图以突出专题图层
+            });
+
+            // 2. 创建视图对象
+            const view = new MapView({
+                container: "viewDiv",
+                map: map,
+                center: [10.4515, 51.1657], // 德国中心经纬度
+                zoom: 6,
+                padding: {
+                    right: 0
+                }
+            });
+
+            // 3. 添加德国人口分布专题图层 (使用 RKI 提供的德国县级行政区划与人口数据)
+            const populationLayer = new FeatureLayer({
+                url: "https://services6.arcgis.com/thHUj7El8wX2Jm0o/ArcGIS/rest/services/RKI_Corona_Landkreise_FCH/FeatureServer/0",
+                title: "德国县级人口分布",
+                opacity: 0.85,
+                outFields: ["*"],
+                renderer: {
+                    type: "class-breaks",
+                    field: "EWZ", // 这里的 EWZ 字段代表人口总量 (Einwohnerzahl)
+                    legendOptions: {
+                        title: "人口总量"
+                    },
+                    defaultSymbol: {
+                        type: "simple-fill",
+                        color: "rgba(230, 230, 230, 0.8)",
+                        outline: { color: "rgba(100, 100, 100, 0.3)", width: 0.5 }
+                    },
+                    classBreakInfos: [
+                        { minValue: 0, maxValue: 100000, symbol: { type: "simple-fill", color: "#fef0d9" }, label: "< 10万" },
+                        { minValue: 100001, maxValue: 250000, symbol: { type: "simple-fill", color: "#fdcc8a" }, label: "10万 - 25万" },
+                        { minValue: 250001, maxValue: 500000, symbol: { type: "simple-fill", color: "#fc8d59" }, label: "25万 - 50万" },
+                        { minValue: 500001, maxValue: 1000000, symbol: { type: "simple-fill", color: "#e34a33" }, label: "50万 - 100万" },
+                        { minValue: 1000001, maxValue: 5000000, symbol: { type: "simple-fill", color: "#b30000" }, label: "> 100万" }
+                    ]
+                },
+                popupTemplate: {
+                    title: "{GEN} ({BEZ})",
+                    content: [
+                        {
+                            type: "fields",
+                            fieldInfos: [
+                                { fieldName: "EWZ", label: "人口总量", format: { places: 0, digitSeparator: true } },
+                                { fieldName: "KFL", label: "面积 (平方公里)", format: { places: 2 } },
+                                { fieldName: "BL", label: "所属联邦州" }
+                            ]
+                        }
+                    ]
+                }
+            });
+
+            map.add(populationLayer);
+
+            // 4. 添加微件 (Widgets)
+
+            // 比例尺 (ScaleBar)
+            const scaleBar = new ScaleBar({
+                view: view,
+                unit: "metric"
+            });
+            view.ui.add(scaleBar, "bottom-left");
+
+            // 搜索框 (Search)
+            const searchWidget = new Search({
+                view: view
+            });
+            view.ui.add(searchWidget, "top-left");
+
+            // 图例 (Legend) - 直接添加到 UI，方便用户查看
+            const legend = new Legend({
+                view: view,
+                layerInfos: [{
+                    layer: populationLayer,
+                    title: "德国县级人口分布图例"
+                }]
+            });
+            
+            // 为了更好的用户体验，我们将图例放在一个可展开的容器中
+            const legendExpand = new Expand({
+                view: view,
+                content: legend,
+                expandIconClass: "esri-icon-layer-list",
+                expanded: true, // 默认展开图例
+                group: "top-right"
+            });
+            view.ui.add(legendExpand, "top-right");
+
+            // 图层列表 (LayerList)
+            const layerList = new LayerList({
+                view: view
+            });
+            const layerListExpand = new Expand({
+                view: view,
+                content: layerList,
+                expandIconClass: "esri-icon-layers",
+                group: "top-right"
+            });
+            view.ui.add(layerListExpand, "top-right");
+
+            // 5. 底图库 (BasemapGallery) - 放置在指定的右侧边栏区域
+            const basemapGallery = new BasemapGallery({
+                view: view,
+                container: "basemapGalleryDiv"
+            });
+
+            // 界面交互优化：当地图加载完成后的处理
+            view.when(() => {
+                console.log("地图加载完成");
+            });
+        });
+    </script>
+</head>
+<body>
+    <!-- 1. 页眉区域 -->
+    <header>
+        <div class="logo-area">
+            <h1>德国各区划人口分布图</h1>
+            <span class="version-tag">ArcGIS Maps SDK 5.0 (Feb 2026)</span>
+        </div>
+    </header>
+
+    <div id="main-container">
+        <!-- 2. 地图区域 -->
+        <div id="viewDiv"></div>
+
+        <!-- 3. 底图库区域 -->
+        <div id="sidebar">
+            <div class="sidebar-title">地图控制与底图</div>
+            <div id="basemapGalleryDiv"></div>
+            
+            <div style="margin-top: 20px; font-size: 0.9em; color: #666;">
+                <p><b>图例说明：</b></p>
+                <p>本图展示了德国县级单位（Landkreise）的人口总量分布。颜色越深代表该区域人口越密集。</p>
+                <p><b>操作说明：</b></p>
+                <p>1. 点击地图区域可查看具体行政区的人口详细数据。</p>
+                <p>2. 在右侧切换底图，观察不同背景下的分布效果。</p>
+                <p>3. 右上角图标可切换图层显示与图例面板。</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
