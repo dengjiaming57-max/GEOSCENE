@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>史诗远征：达伽马印度航线全纪实</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Zhi+Mang+Xing&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .content-card { max-width: 600px; }
+        .data-box { background: rgba(26, 77, 110, 0.05); border-radius: 8px; padding: 1rem; margin-top: 1rem; border: 1px dashed var(--sea-blue); }
+        .log-entry { font-family: 'Times New Roman', serif; border-left: 2px solid var(--compass-red); padding-left: 1rem; font-style: italic; color: #4b5563; }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+
+    <div class="flex flex-col lg:flex-row min-h-screen relative">
+        <div class="w-full lg:w-3/5 sticky top-0 h-[45vh] lg:h-screen z-0">
+            <div id="map" class="h-full w-full"></div>
+        </div>
+
+        <div class="w-full lg:w-2/5 story-container relative z-10">
+            <!-- 封面 -->
+            <section class="step active" id="intro">
+                <div class="content-card">
+                    <h1 class="text-6xl mb-8 title-font text-blue-900 border-b-2 border-blue-900 pb-4">史诗远征</h1>
+                    <p class="text-2xl leading-relaxed mb-8 font-bold text-blue-800">1497-1499：重塑世界格局的航行</p>
+                    <div class="space-y-4 text-gray-700 leading-loose">
+                        <p>15世纪末，葡萄牙王室正处于历史的十字路口。随着地理大发现的深入，寻找一条绕过非洲直达印度的海路成为了国家的最高意志。这不仅仅是为了获取利润丰厚的胡椒与肉桂，更是为了打破阿拉伯人在印度洋上的贸易霸权，传播基督信仰。</p>
+                        <p>瓦斯科·达·伽马（Vasco da Gama），一位出身低级贵族的冷酷统帅，受命率领这支规模虽小但技术先进的船队，开启了人类历史上最艰难也最成功的远洋航行之一。</p>
+                    </div>
+                    <div class="data-box">
+                        <h4 class="font-bold text-blue-900 mb-2">船队构成：</h4>
+                        <ul class="text-sm space-y-1">
+                            <li>· <strong>圣加布里埃尔号 (São Gabriel)</strong>：旗舰，120吨级帆船</li>
+                            <li>· <strong>圣拉斐尔号 (São Rafael)</strong>：100吨级，由其兄保罗指挥</li>
+                            <li>· <strong>贝里奥号 (Berrio)</strong>：50吨级轻快帆船</li>
+                            <li>· <strong>补给船</strong>：200吨级，携带三年份物资</li>
+                            <li>· <strong>总人数</strong>：约170人（最终仅54人生还）</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 里斯本 -->
+            <section class="step" id="lisbon">
+                <div class="content-card">
+                    <span class="text-sm font-bold text-red-700 tracking-widest uppercase">1497年7月8日 · 启程时刻</span>
+                    <h2 class="text-4xl mt-2 mb-6 title-font">里斯本 · 特茹河的告别</h2>
+                    <div class="space-y-4 text-gray-700">
+                        <p>在圣玛利亚礼拜堂彻夜祈祷后，达伽马率部登船。这不是一次普通的航行，曼努埃尔一世赐予了他极为广泛的权力，包括与东方君主签订协议的代表权。</p>
+                        <p>船队携带了大量的十字旗和刻有葡萄牙王室徽章的石柱（Padrão），准备在发现的土地上宣示主权。此外，船舱里装满了欧洲的粗制呢绒、廉价帽子和珊瑚珠——这些后来被证明在富庶的印度市场几乎一文不值。</p>
+                        <div class="log-entry">
+                            “当帆布张开，全城都在哭泣，因为大家都知道，在之前的尝试中，从未有人能从那个暴风之地生还。”
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 佛得角 -->
+            <section class="step" id="cape-verde">
+                <div class="content-card">
+                    <span class="text-sm font-bold text-red-700 tracking-widest uppercase">1497年7月27日 · 跨越已知边缘</span>
+                    <h2 class="text-4xl mt-2 mb-6 title-font">佛得角 · 战略性的跳跃</h2>
+                    <div class="space-y-4 text-gray-700">
+                        <p>到达圣地亚哥岛后，达伽马做出了一个足以载入史册的航海决定：他并没有像迪亚士那样紧贴非洲海岸向南（那将面临强大的逆流和逆风），而是率领船队向西南方大西洋深处划出一道巨大的弧线。</p>
+                        <p>这种被称为“伏尔塔多马尔”（Volta do mar）的战术，利用了南大西洋的环流。在接下来的三个月里，船队在浩瀚的洋面上航行了约6000英里，完全与陆地隔绝，这是当时人类在公海上连续航行最长的时间记录。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 圣赫勒拿湾 -->
+            <section class="step" id="santa-helena">
+                <div class="content-card">
+                    <span class="text-sm font-bold text-red-700 tracking-widest uppercase">1497年11月7日 · 初次登陆</span>
+                    <h2 class="text-4xl mt-2 mb-6 title-font">圣赫勒拿湾 · 与原住民的碰撞</h2>
+                    <div class="space-y-4 text-gray-700">
+                        <p>连续93天未见陆地后，船队终于在现今南非开普敦北部的圣赫勒拿湾抛锚。此时，船员们已经普遍出现了败血症的症状，这种未知的病症正折磨着他们的意志。</p>
+                        <p>在这里，葡萄牙人第一次接触到了当地的科伊桑人。起初的贸易尚算友好，但由于文化误解和达伽马的强硬作风，双方很快爆发了冲突，达伽马本人在一次冲突中腿部受伤。这预示了未来欧洲殖民者与原住民之间动荡的关系。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 好望角 -->
+            <section class="step" id="good-hope">
+                <div class="content-card">
+                    <span class="text-sm font-bold text-red-700 tracking-widest uppercase">1497年11月22日 · 跨越地理巅峰</span>
+                    <h2 class="text-4xl mt-2 mb-6 title-font">好望角 · 暴风之角的驯服</h2>
+                    <div class="space-y-4 text-gray-700">
+                        <p>经过四天的搏斗，达伽马终于绕过了由巴托洛梅乌·迪亚士命名的“暴风之角”。为了激励士气，曼努埃尔一世将其改名为“好望角”。</p>
+                        <p>这一时刻标志着船队正式进入了从未有欧洲船只航行过的海域。向东，是未知的印度洋；向后，是漫长的回乡路。达伽马下令在这里举行了盛大的感恩仪式，并在岸边竖立了第一根石柱，宣示这片海域属于葡萄牙国王。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 莫塞尔湾 -->
+            <section class="step" id="mossel-bay">
+                <div class="content-card">
+                    <span class="text-sm font-bold text-red-700 tracking-widest uppercase">1497年12月 · 破釜沉舟</span>
+                    <h2 class="text-4xl mt-2 mb-6 title-font">莫塞尔湾 · 最后的整顿</h2>
+                    <div class="space-y-4 text-gray-700">
+                        <p>在绕过好望角后的第一个停靠点，达伽马做出了一个残酷但必要的决定：由于船员减员严重，已经无法维持四艘船的运行，他下令烧毁了那艘巨大的补给船，将其物资分配到其他三艘战斗舰上。</p>
+                        <p>在接下来的圣诞节期间，他们沿着南非海岸向北航行，达伽马将这片新看到的海岸命名为“纳塔尔”（Natal，葡萄牙语意为圣诞）。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 莫桑比克岛 -->
+            <section class="step" id="mozambique">
+                <div class="content-card">
+                    <span class="text-sm font-bold text-red-700 tracking-widest uppercase">1498年3月 · 文明的摩擦</span>
+                    <h2 class="text-4xl mt-2 mb-6 title-font">莫桑比克 · 身份的伪装</h2>
+                    <div class="space-y-4 text-gray-700">
+                        <p>当船队进入莫桑比克海域时，他们进入了一个成熟的阿拉伯-斯瓦希里贸易网络。为了不引起当地穆斯林统治者的警觉，达伽马起初试图伪装成穆斯林，但由于带来的礼品过于寒酸，这种伪装很快引起了怀疑。</p>
+                        <p>紧张局势最终演变成武装对抗。达伽马下令用舰炮轰击城市，并在撤离时强行带走了两名当地领航员。这一系列暴力行为确立了葡萄牙人在印度洋上“以武力开路”的行为模式。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 蒙巴萨 -->
+            <section class="step" id="mombasa">
+                <div class="content-card">
+                    <span class="text-sm font-bold text-red-700 tracking-widest uppercase">1498年4月7日 · 陷阱与背叛</span>
+                    <h2 class="text-4xl mt-2 mb-6 title-font">蒙巴萨 · 步步惊心的港口</h2>
+                    <div class="space-y-4 text-gray-700">
+                        <p>在蒙巴萨，达伽马再次遭遇了针对船队的阴谋。当地苏丹试图引诱船只进入港口浅滩以便伏击。达伽马通过严刑拷问俘虏得知了真相，并迅速逃离。这一连串的遭遇让达伽马对印度洋上的穆斯林世界充满了根深蒂固的敌意。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 马林迪 -->
+            <section class="step" id="malindi">
+                <div class="content-card">
+                    <span class="text-sm font-bold text-red-700 tracking-widest uppercase">1498年4月14日 · 关键的盟友</span>
+                    <h2 class="text-4xl mt-2 mb-6 title-font">马林迪 · 最后的助力</h2>
+                    <div class="space-y-4 text-gray-700">
+                        <p>与蒙巴萨相反，马林迪的苏丹因为与邻国的敌对关系，热情接待了葡萄牙人。在这里，达伽马获得了一位至关重要的盟友——著名阿拉伯导航员艾哈迈德·本·马吉德（尽管有史学争议）。</p>
+                        <p>凭借这位领航员对季风规律和星盘的精通，船队仅用了23天就跨越了浩瀚的阿拉伯海，直抵印度西海岸。这是整个航行中最高效的一段旅程。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 卡利卡特 -->
+            <section class="step" id="calicut">
+                <div class="content-card">
+                    <span class="text-sm font-bold text-red-700 tracking-widest uppercase">1498年5月20日 · 终点即起点</span>
+                    <h2 class="text-4xl mt-2 mb-6 title-font">卡利卡特 · 黄金与香料的幻梦</h2>
+                    <div class="space-y-4 text-gray-700">
+                        <p>当三艘伤痕累累的帆船出现在印度卡利卡特（今科泽科德）海面时，一个时代结束了。达伽马终于到达了香料的源头。</p>
+                        <p>然而，现实是残酷的。当地的扎莫林（Zamorin，统治者）对葡萄牙人带来的简陋礼物表现出极大的轻蔑。在阿拉伯商人的抵制下，达伽马不仅未能建立永久的贸易站，还险些被软禁。尽管如此，他最终还是设法带回了一小袋高品质的胡椒、肉桂和丁香，这足以向里斯本证明航线的价值。</p>
+                        <div class="data-box">
+                            <h4 class="font-bold text-blue-900 mb-1 text-sm">成果核算：</h4>
+                            <p class="text-xs">带回的香料在欧洲的售价是其航行总成本的 <strong>60倍</strong> 以上。这条航线彻底绕过了地中海的威尼斯人和陆路上的奥斯曼帝国。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 结语 -->
+            <section class="step" id="end">
+                <div class="content-card">
+                    <h2 class="text-5xl mb-8 title-font text-blue-900">永恒的回响</h2>
+                    <div class="space-y-6 text-gray-700 leading-relaxed text-lg">
+                        <p>1499年9月，达伽马回到里斯本。虽然损失了两艘船和三分之二的船员，但他带回了通向无限财富的钥匙。</p>
+                        <p>这次航行开启了所谓的“瓦斯科·达·伽马时代”——长达450年的欧洲人在亚洲的统治。它将分散的文明强行纳入一个统一的全球贸易体系，开启了真正意义上的全球化，尽管其代价是血腥的战争与殖民。</p>
+                    </div>
+                    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="w-full mt-10 py-4 bg-blue-900 text-white rounded-xl shadow-lg hover:bg-blue-800 transition transform hover:scale-105 flex items-center justify-center gap-3 font-bold">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+                        重读史诗全篇
+                    </button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

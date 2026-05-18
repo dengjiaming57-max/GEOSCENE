@@ -1,0 +1,97 @@
+:root {
+    --sea-blue: #1a4d6e;
+    --sand-yellow: #f4e4bc;
+    --compass-red: #b22222;
+    --text-dark: #1f2937;
+}
+
+body {
+    font-family: 'Noto Serif SC', serif;
+    background-color: var(--sand-yellow);
+    color: var(--text-dark);
+    overflow-x: hidden;
+}
+
+#map {
+    height: 100%;
+    width: 100%;
+    z-index: 0;
+    filter: sepia(0.2) brightness(0.9) contrast(1.1);
+}
+
+.story-container {
+    position: relative;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.step {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 2rem;
+    pointer-events: auto;
+}
+
+.content-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px);
+    border-top: 5px solid var(--sea-blue);
+    padding: 2.5rem;
+    max-width: 500px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity: 0.1;
+    transform: translateX(50px);
+}
+
+.step.active .content-card {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.title-font {
+    font-family: 'Zhi Mang Xing', cursive;
+}
+
+.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 5px;
+    background: var(--compass-red);
+    z-index: 100;
+    transition: width 0.3s;
+}
+
+.voyage-line {
+    stroke-dasharray: 8;
+    animation: flow 15s linear infinite;
+}
+
+@keyframes flow {
+    to {
+        stroke-dashoffset: -160;
+    }
+}
+
+/* 移动端优化 */
+@media (max-width: 1024px) {
+    #map {
+        height: 45vh;
+        position: sticky;
+        top: 0;
+    }
+    .story-container {
+        width: 100%;
+        margin-top: -5vh;
+    }
+    .content-card {
+        max-width: 92%;
+        margin: 0 auto;
+        transform: translateY(30px);
+    }
+    .step.active .content-card {
+        transform: translateY(0);
+    }
+}
